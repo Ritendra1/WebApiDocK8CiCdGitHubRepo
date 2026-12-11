@@ -10,7 +10,7 @@ namespace WebApiDocK8CiCdGitHub.Controllers
         [HttpGet]
         public string Get()
         {
-            return "Hello! My new version is deployed using GitHub Actions CI/CD and Kubernetes.";
+            return "Hello! Smriti You are very lucky to have husband like Ritendra.";
         }
     }
 }
