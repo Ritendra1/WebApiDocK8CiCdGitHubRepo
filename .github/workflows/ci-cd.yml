@@ -1,5 +1,5 @@
 
-name: ASP.NET Core Docker CI
+name: ASP.NET Core Docker CI-CD
 
 on:
   push:
@@ -49,5 +49,16 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: |
-            ghcr.io/ritendra1/mywebapik8:v1
             ghcr.io/ritendra1/mywebapik8:${{ github.sha }}
+
+      - name: Deploy to AWS Kubernetes
+        if: github.event_name == 'push'
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
+          script: |
+            sudo kubectl set image deployment/webapi-deployment webapi=ghcr.io/ritendra1/mywebapik8:${{ github.sha }}
+            sudo kubectl rollout status deployment/webapi-deployment --timeout=180s
+            sudo kubectl get pods
